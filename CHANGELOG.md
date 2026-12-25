@@ -1,16 +1,17 @@
 # Changelog
 
-## Unreleased
+## v1.8.4
 
-* `DRFResponseHandler` no longer reads `request.data` in its constructor. `request.data` is a lazy property in Django REST Framework, so reading it triggers request body parsing, which could raise parser errors for responses whose body was never parsed during dispatch (for example a `404` raised before the view touched the body). It is now resolved lazily, only when request validation actually needs it.
-* Add `ResponseHandler.method` and `ResponseHandler.path` properties so response validation can resolve the endpoint without building a `GenericRequest`.
+* Drop Python 3.10 support. Minimum supported Python is now 3.11.
 
-## v2.0.0 2026-06-19
+## v1.8.3 2026-05-08
 
 * Drop Python 3.9 support. Minimum supported Python is now 3.10.
 * Drop Django versions below 5.2. Supported Django versions are 5.2 LTS and 6.0.
+* `DRFResponseHandler` no longer reads `request.data` in its constructor. `request.data` is a lazy property in Django REST Framework, so reading it triggers request body parsing, which could raise parser errors for responses whose body was never parsed during dispatch (for example a `404` raised before the view touched the body). It is now resolved lazily, only when request validation actually needs it.
+* Add `ResponseHandler.method` and `ResponseHandler.path` properties so response validation can resolve the endpoint without building a `GenericRequest`.
 
-## v1.8.2 2026-06-17
+## v1.8.2 2026-06-18
 
 * Fix `serialize_json` decorator so the `content_type` argument is forwarded to the wrapped client method.
 
